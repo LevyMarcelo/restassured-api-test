@@ -1,6 +1,5 @@
-gradlew*
-gradle/
+.gradle/
+build/
 .idea/
 out/
-.gradle
-build
+.env
