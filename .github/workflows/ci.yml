@@ -16,6 +16,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare environment
+        run: cp .env.example .env
+
       - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
