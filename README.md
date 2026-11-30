@@ -44,7 +44,7 @@ A implementação adota as seguintes práticas:
 
 - Organização dos testes por grupos e suítes do TestNG.
 - Centralização das configurações de conexão.
-- Reutilização de dados de teste por meio de um DataProvider.
+- Reutilização de dados de teste por meio de um componente de suporte.
 - Validação de status codes, conteúdo das respostas e contratos JSON.
 
 ## 6. Escopo de testes
@@ -74,7 +74,7 @@ A automação utiliza uma estrutura organizada em componentes com responsabilida
 - **ApiAvailabilityTest:** verificação da disponibilidade da API.
 - **BaseTest:** inicialização das configurações utilizadas pelos testes.
 - **Configuration:** centralização do acesso às configurações da API.
-- **PetDataProvider:** obtenção de dados de teste por meio da API.
+- **PetDataProvider:** obtenção dinâmica de dados de teste por meio da API.
 - **JSON Schema:** definição da estrutura esperada para validação contratual.
 - **TestNG Suites:** organização dos testes por grupos de execução.
 
@@ -167,6 +167,8 @@ O arquivo `.env` contém as configurações locais e não deve ser versionado no
 
 O projeto também permite configurar os parâmetros diretamente por variáveis de ambiente.
 
+Na execução pelo GitHub Actions, as configurações são fornecidas por meio das variáveis de repositório `BASE_URL` e `BASE_PATH`, sem necessidade de disponibilizar o arquivo `.env` na pipeline.
+
 ## 10. Execução dos testes
 
 O projeto utiliza suítes do TestNG para permitir a execução dos testes por grupo ou de todos os cenários.
@@ -227,6 +229,8 @@ A pipeline é acionada automaticamente em eventos de `push` e `pull_request`, ex
 - Publicação dos relatórios de execução como artefatos da pipeline.
 
 Os relatórios ficam disponíveis para consulta e download na seção de artefatos da execução correspondente no GitHub Actions.
+
+A publicação dos relatórios é configurada para ocorrer independentemente do resultado dos testes, permitindo a análise das evidências também em execuções com falhas.
 
 ## 12. Relatórios e resultados
 
